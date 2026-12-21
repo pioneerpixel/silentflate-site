@@ -78,6 +78,21 @@ function directionCell(item) {
   return el("td", { class: "num", text: item.kind === "text" ? "notice" : "" });
 }
 
+// The file's status is as old as the last publish, so the date decides: a value is in effect
+// once its effective date has begun in the zone the date is read in (as the export does).
+function statusOf(item) {
+  if (item.status !== "upcoming") return item.status;
+  try {
+    const parts = {};
+    for (const { type, value } of new Intl.DateTimeFormat("en-US", {
+      timeZone: item.boundary_basis || "UTC", calendar: "gregory", numberingSystem: "latn",
+      year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date())) parts[type] = value;
+    return parts.year + "-" + parts.month + "-" + parts.day >= item.effective_date ? "in_effect" : "upcoming";
+  } catch {
+    return item.status;   // a zone this browser does not know
+  }
+}
+
 const TIER_ORDER = ["standard", "batch", "flex", "priority", "fast", "ultrafast", "contributor"];
 const cap = (s) => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
 const tierRank = (t) => { const i = TIER_ORDER.indexOf(t); return i < 0 ? TIER_ORDER.length : i; };
@@ -192,7 +207,7 @@ function renderDeadlines() {
   const tier = $("tier").value, plan = $("plan").value;
   const text = $("search").value.trim().toLowerCase();
   const items = state.deadlines.filter((i) =>
-    (!vendor || i.vendor === vendor) && (!status || i.status === status) &&
+    (!vendor || i.vendor === vendor) && (!status || statusOf(i) === status) &&
     (!tier || tiersOf(i).service === tier) && (!plan || tiersOf(i).plan === plan) && matches(i, text));
   const root = $("deadlines");
   root.replaceChildren();
@@ -203,7 +218,7 @@ function renderDeadlines() {
   // By date and status: on one date, a UTC value can be in effect hours before a Pacific one.
   const byDay = { upcoming: new Map(), in_effect: new Map() };
   for (const item of items) {
-    const days = item.status === "upcoming" ? byDay.upcoming : byDay.in_effect;
+    const days = statusOf(item) === "upcoming" ? byDay.upcoming : byDay.in_effect;
     if (!days.has(item.effective_date)) days.set(item.effective_date, []);
     days.get(item.effective_date).push(item);
   }
@@ -212,7 +227,7 @@ function renderDeadlines() {
   const past = [...byDay.in_effect].sort(([a], [b]) => b.localeCompare(a));
   for (const [day, rows] of [...upcoming, ...past]) {
     const groups = groupRows(rows);
-    const isUpcoming = rows[0].status === "upcoming";
+    const isUpcoming = byDay.upcoming.get(day) === rows;
     const body = el("tbody");
     for (const members of groups) {
       const first = members[0];
@@ -250,6 +265,7 @@ function renderDeadlines() {
 function segmentValue(change, side) {
   const seg = change[side + "_segment"];
   if (seg) return seg.value;
+  if (change.cause === "schedule") return null;   // nothing applies on this side of the date
   const value = change[side];
   if (!value) return null;
   return value.timeline.map((s) => s.value).join(" / ");
