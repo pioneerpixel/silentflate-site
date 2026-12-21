@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-21T19:20:06Z",
+  "as_of": "2026-12-21T21:22:06Z",
   "changes": [
     {
       "after": {
@@ -437,6 +437,406 @@
         "service": "standard"
       },
       "value_label": "gpt-6.3-astra-law, standard, input-long",
+      "vendor": "openai"
+    },
+    {
+      "after": {
+        "boundary_basis": "UTC",
+        "currency": "USD",
+        "key": "specialized/standard/gpt-6.2-cyber/output",
+        "kind": "price",
+        "label": "gpt-6.2-cyber, standard, output",
+        "timeline": [
+          {
+            "from": null,
+            "until": null,
+            "value": "200"
+          }
+        ],
+        "tz": null,
+        "unit": "per_1m_tokens"
+      },
+      "after_segment": null,
+      "after_snapshot_id": "e3d093a68fceb5b34601ab9ccf4ae001",
+      "before": null,
+      "before_segment": null,
+      "before_snapshot_id": "707c1aa54aa737a343c7cfe2da7613c0",
+      "cause": "page_edit",
+      "change_id": "0d03466297d96690aef7988def55e61c",
+      "detected_at": "2026-12-21T21:20:05Z",
+      "effective_at": "2026-12-21T21:20:05Z",
+      "evidence": {
+        "after_raw_sha256": "9faaf338d97a946549de93e1401f97989b46d85248378f1cded66038e9d978f5",
+        "archive_url": null,
+        "before_raw_sha256": "050e2217dcf5c96e5f5245483f2e0d9979bb90d8fc1f05109ed9482b9fd6cf29"
+      },
+      "key": "specialized/standard/gpt-6.2-cyber/output",
+      "label": "VALUE_ADDED",
+      "page_id": "openai-pricing",
+      "tiers": {
+        "service": "standard"
+      },
+      "value_label": "gpt-6.2-cyber, standard, output",
+      "vendor": "openai"
+    },
+    {
+      "after": {
+        "boundary_basis": "UTC",
+        "currency": "USD",
+        "key": "specialized/standard/gpt-6.2-cyber/cached-input-long",
+        "kind": "price",
+        "label": "gpt-6.2-cyber, standard, cached-input-long",
+        "timeline": [
+          {
+            "from": null,
+            "until": null,
+            "value": "4"
+          }
+        ],
+        "tz": null,
+        "unit": "per_1m_tokens"
+      },
+      "after_segment": null,
+      "after_snapshot_id": "e3d093a68fceb5b34601ab9ccf4ae001",
+      "before": null,
+      "before_segment": null,
+      "before_snapshot_id": "707c1aa54aa737a343c7cfe2da7613c0",
+      "cause": "page_edit",
+      "change_id": "304c57141438bb11f0fcb8176b973159",
+      "detected_at": "2026-12-21T21:20:05Z",
+      "effective_at": "2026-12-21T21:20:05Z",
+      "evidence": {
+        "after_raw_sha256": "9faaf338d97a946549de93e1401f97989b46d85248378f1cded66038e9d978f5",
+        "archive_url": null,
+        "before_raw_sha256": "050e2217dcf5c96e5f5245483f2e0d9979bb90d8fc1f05109ed9482b9fd6cf29"
+      },
+      "key": "specialized/standard/gpt-6.2-cyber/cached-input-long",
+      "label": "VALUE_ADDED",
+      "page_id": "openai-pricing",
+      "tiers": {
+        "service": "standard"
+      },
+      "value_label": "gpt-6.2-cyber, standard, cached-input-long",
+      "vendor": "openai"
+    },
+    {
+      "after": {
+        "boundary_basis": "UTC",
+        "currency": "USD",
+        "key": "specialized/standard/gpt-6.2-cyber/cached-input",
+        "kind": "price",
+        "label": "gpt-6.2-cyber, standard, cached-input",
+        "timeline": [
+          {
+            "from": null,
+            "until": null,
+            "value": "2"
+          }
+        ],
+        "tz": null,
+        "unit": "per_1m_tokens"
+      },
+      "after_segment": null,
+      "after_snapshot_id": "e3d093a68fceb5b34601ab9ccf4ae001",
+      "before": null,
+      "before_segment": null,
+      "before_snapshot_id": "707c1aa54aa737a343c7cfe2da7613c0",
+      "cause": "page_edit",
+      "change_id": "36444c1904ebe4f4c4faa96c4ea344a2",
+      "detected_at": "2026-12-21T21:20:05Z",
+      "effective_at": "2026-12-21T21:20:05Z",
+      "evidence": {
+        "after_raw_sha256": "9faaf338d97a946549de93e1401f97989b46d85248378f1cded66038e9d978f5",
+        "archive_url": null,
+        "before_raw_sha256": "050e2217dcf5c96e5f5245483f2e0d9979bb90d8fc1f05109ed9482b9fd6cf29"
+      },
+      "key": "specialized/standard/gpt-6.2-cyber/cached-input",
+      "label": "VALUE_ADDED",
+      "page_id": "openai-pricing",
+      "tiers": {
+        "service": "standard"
+      },
+      "value_label": "gpt-6.2-cyber, standard, cached-input",
+      "vendor": "openai"
+    },
+    {
+      "after": {
+        "boundary_basis": "UTC",
+        "currency": "USD",
+        "key": "specialized/standard/gpt-6.2-cyber/output-long",
+        "kind": "price",
+        "label": "gpt-6.2-cyber, standard, output-long",
+        "timeline": [
+          {
+            "from": null,
+            "until": null,
+            "value": "300"
+          }
+        ],
+        "tz": null,
+        "unit": "per_1m_tokens"
+      },
+      "after_segment": null,
+      "after_snapshot_id": "e3d093a68fceb5b34601ab9ccf4ae001",
+      "before": null,
+      "before_segment": null,
+      "before_snapshot_id": "707c1aa54aa737a343c7cfe2da7613c0",
+      "cause": "page_edit",
+      "change_id": "50040c1778dcf0ad58cb80344319f879",
+      "detected_at": "2026-12-21T21:20:05Z",
+      "effective_at": "2026-12-21T21:20:05Z",
+      "evidence": {
+        "after_raw_sha256": "9faaf338d97a946549de93e1401f97989b46d85248378f1cded66038e9d978f5",
+        "archive_url": null,
+        "before_raw_sha256": "050e2217dcf5c96e5f5245483f2e0d9979bb90d8fc1f05109ed9482b9fd6cf29"
+      },
+      "key": "specialized/standard/gpt-6.2-cyber/output-long",
+      "label": "VALUE_ADDED",
+      "page_id": "openai-pricing",
+      "tiers": {
+        "service": "standard"
+      },
+      "value_label": "gpt-6.2-cyber, standard, output-long",
+      "vendor": "openai"
+    },
+    {
+      "after": {
+        "boundary_basis": "UTC",
+        "currency": "USD",
+        "key": "specialized/standard/gpt-6.2-cyber/30m-write-long",
+        "kind": "price",
+        "label": "gpt-6.2-cyber, standard, 30m-write-long",
+        "timeline": [
+          {
+            "from": null,
+            "until": null,
+            "value": "100"
+          }
+        ],
+        "tz": null,
+        "unit": "per_1m_tokens"
+      },
+      "after_segment": null,
+      "after_snapshot_id": "e3d093a68fceb5b34601ab9ccf4ae001",
+      "before": null,
+      "before_segment": null,
+      "before_snapshot_id": "707c1aa54aa737a343c7cfe2da7613c0",
+      "cause": "page_edit",
+      "change_id": "747a6c8650f34e4e68b96351b35692d7",
+      "detected_at": "2026-12-21T21:20:05Z",
+      "effective_at": "2026-12-21T21:20:05Z",
+      "evidence": {
+        "after_raw_sha256": "9faaf338d97a946549de93e1401f97989b46d85248378f1cded66038e9d978f5",
+        "archive_url": null,
+        "before_raw_sha256": "050e2217dcf5c96e5f5245483f2e0d9979bb90d8fc1f05109ed9482b9fd6cf29"
+      },
+      "key": "specialized/standard/gpt-6.2-cyber/30m-write-long",
+      "label": "VALUE_ADDED",
+      "page_id": "openai-pricing",
+      "tiers": {
+        "service": "standard"
+      },
+      "value_label": "gpt-6.2-cyber, standard, 30m-write-long",
+      "vendor": "openai"
+    },
+    {
+      "after": {
+        "boundary_basis": "UTC",
+        "currency": "USD",
+        "key": "specialized/standard/gpt-6.2-cyber/12h-write",
+        "kind": "price",
+        "label": "gpt-6.2-cyber, standard, 12h-write",
+        "timeline": [
+          {
+            "from": null,
+            "until": null,
+            "value": "100"
+          }
+        ],
+        "tz": null,
+        "unit": "per_1m_tokens"
+      },
+      "after_segment": null,
+      "after_snapshot_id": "e3d093a68fceb5b34601ab9ccf4ae001",
+      "before": null,
+      "before_segment": null,
+      "before_snapshot_id": "707c1aa54aa737a343c7cfe2da7613c0",
+      "cause": "page_edit",
+      "change_id": "7a1f3d29688e8813ccc2cdf21a1a21ea",
+      "detected_at": "2026-12-21T21:20:05Z",
+      "effective_at": "2026-12-21T21:20:05Z",
+      "evidence": {
+        "after_raw_sha256": "9faaf338d97a946549de93e1401f97989b46d85248378f1cded66038e9d978f5",
+        "archive_url": null,
+        "before_raw_sha256": "050e2217dcf5c96e5f5245483f2e0d9979bb90d8fc1f05109ed9482b9fd6cf29"
+      },
+      "key": "specialized/standard/gpt-6.2-cyber/12h-write",
+      "label": "VALUE_ADDED",
+      "page_id": "openai-pricing",
+      "tiers": {
+        "service": "standard"
+      },
+      "value_label": "gpt-6.2-cyber, standard, 12h-write",
+      "vendor": "openai"
+    },
+    {
+      "after": {
+        "boundary_basis": "UTC",
+        "currency": "USD",
+        "key": "specialized/standard/gpt-6.2-cyber/input-long",
+        "kind": "price",
+        "label": "gpt-6.2-cyber, standard, input-long",
+        "timeline": [
+          {
+            "from": null,
+            "until": null,
+            "value": "80"
+          }
+        ],
+        "tz": null,
+        "unit": "per_1m_tokens"
+      },
+      "after_segment": null,
+      "after_snapshot_id": "e3d093a68fceb5b34601ab9ccf4ae001",
+      "before": null,
+      "before_segment": null,
+      "before_snapshot_id": "707c1aa54aa737a343c7cfe2da7613c0",
+      "cause": "page_edit",
+      "change_id": "8fae0f6dc3987e8a0b0413b5564ebeb3",
+      "detected_at": "2026-12-21T21:20:05Z",
+      "effective_at": "2026-12-21T21:20:05Z",
+      "evidence": {
+        "after_raw_sha256": "9faaf338d97a946549de93e1401f97989b46d85248378f1cded66038e9d978f5",
+        "archive_url": null,
+        "before_raw_sha256": "050e2217dcf5c96e5f5245483f2e0d9979bb90d8fc1f05109ed9482b9fd6cf29"
+      },
+      "key": "specialized/standard/gpt-6.2-cyber/input-long",
+      "label": "VALUE_ADDED",
+      "page_id": "openai-pricing",
+      "tiers": {
+        "service": "standard"
+      },
+      "value_label": "gpt-6.2-cyber, standard, input-long",
+      "vendor": "openai"
+    },
+    {
+      "after": {
+        "boundary_basis": "UTC",
+        "currency": "USD",
+        "key": "specialized/standard/gpt-6.2-cyber/12h-write-long",
+        "kind": "price",
+        "label": "gpt-6.2-cyber, standard, 12h-write-long",
+        "timeline": [
+          {
+            "from": null,
+            "until": null,
+            "value": "200"
+          }
+        ],
+        "tz": null,
+        "unit": "per_1m_tokens"
+      },
+      "after_segment": null,
+      "after_snapshot_id": "e3d093a68fceb5b34601ab9ccf4ae001",
+      "before": null,
+      "before_segment": null,
+      "before_snapshot_id": "707c1aa54aa737a343c7cfe2da7613c0",
+      "cause": "page_edit",
+      "change_id": "a6052055a93adfa9924ad6c2adf62d1b",
+      "detected_at": "2026-12-21T21:20:05Z",
+      "effective_at": "2026-12-21T21:20:05Z",
+      "evidence": {
+        "after_raw_sha256": "9faaf338d97a946549de93e1401f97989b46d85248378f1cded66038e9d978f5",
+        "archive_url": null,
+        "before_raw_sha256": "050e2217dcf5c96e5f5245483f2e0d9979bb90d8fc1f05109ed9482b9fd6cf29"
+      },
+      "key": "specialized/standard/gpt-6.2-cyber/12h-write-long",
+      "label": "VALUE_ADDED",
+      "page_id": "openai-pricing",
+      "tiers": {
+        "service": "standard"
+      },
+      "value_label": "gpt-6.2-cyber, standard, 12h-write-long",
+      "vendor": "openai"
+    },
+    {
+      "after": {
+        "boundary_basis": "UTC",
+        "currency": "USD",
+        "key": "specialized/standard/gpt-6.2-cyber/input",
+        "kind": "price",
+        "label": "gpt-6.2-cyber, standard, input",
+        "timeline": [
+          {
+            "from": null,
+            "until": null,
+            "value": "40"
+          }
+        ],
+        "tz": null,
+        "unit": "per_1m_tokens"
+      },
+      "after_segment": null,
+      "after_snapshot_id": "e3d093a68fceb5b34601ab9ccf4ae001",
+      "before": null,
+      "before_segment": null,
+      "before_snapshot_id": "707c1aa54aa737a343c7cfe2da7613c0",
+      "cause": "page_edit",
+      "change_id": "b231b9a90531fbc70887b54f776691d5",
+      "detected_at": "2026-12-21T21:20:05Z",
+      "effective_at": "2026-12-21T21:20:05Z",
+      "evidence": {
+        "after_raw_sha256": "9faaf338d97a946549de93e1401f97989b46d85248378f1cded66038e9d978f5",
+        "archive_url": null,
+        "before_raw_sha256": "050e2217dcf5c96e5f5245483f2e0d9979bb90d8fc1f05109ed9482b9fd6cf29"
+      },
+      "key": "specialized/standard/gpt-6.2-cyber/input",
+      "label": "VALUE_ADDED",
+      "page_id": "openai-pricing",
+      "tiers": {
+        "service": "standard"
+      },
+      "value_label": "gpt-6.2-cyber, standard, input",
+      "vendor": "openai"
+    },
+    {
+      "after": {
+        "boundary_basis": "UTC",
+        "currency": "USD",
+        "key": "specialized/standard/gpt-6.2-cyber/30m-write",
+        "kind": "price",
+        "label": "gpt-6.2-cyber, standard, 30m-write",
+        "timeline": [
+          {
+            "from": null,
+            "until": null,
+            "value": "50"
+          }
+        ],
+        "tz": null,
+        "unit": "per_1m_tokens"
+      },
+      "after_segment": null,
+      "after_snapshot_id": "e3d093a68fceb5b34601ab9ccf4ae001",
+      "before": null,
+      "before_segment": null,
+      "before_snapshot_id": "707c1aa54aa737a343c7cfe2da7613c0",
+      "cause": "page_edit",
+      "change_id": "b2f232b3e171eaf0563b98b70dc2653d",
+      "detected_at": "2026-12-21T21:20:05Z",
+      "effective_at": "2026-12-21T21:20:05Z",
+      "evidence": {
+        "after_raw_sha256": "9faaf338d97a946549de93e1401f97989b46d85248378f1cded66038e9d978f5",
+        "archive_url": null,
+        "before_raw_sha256": "050e2217dcf5c96e5f5245483f2e0d9979bb90d8fc1f05109ed9482b9fd6cf29"
+      },
+      "key": "specialized/standard/gpt-6.2-cyber/30m-write",
+      "label": "VALUE_ADDED",
+      "page_id": "openai-pricing",
+      "tiers": {
+        "service": "standard"
+      },
+      "value_label": "gpt-6.2-cyber, standard, 30m-write",
       "vendor": "openai"
     }
   ],
