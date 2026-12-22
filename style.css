@@ -20,7 +20,8 @@ h1 { margin: 0; font-size: 1.75rem; letter-spacing: -0.01em; }
 h2 { font-size: 1.15rem; margin: 2.5rem 0 0.75rem; }
 .lede { margin: 0.4rem 0 0; max-width: 46rem; }
 .meta { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.9rem; }
-.unread { margin-top: 1rem; padding: 0.6rem 0.75rem; border: 1px solid var(--up); border-radius: 10px; background: var(--card); }
+.unread { margin-top: 1rem; padding: 0.6rem 0.75rem; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+.unread.fault { border-color: var(--up); }
 .unread p { margin: 0; }
 .unread p + p { margin-top: 0.4rem; }
 .filters {
@@ -72,6 +73,7 @@ table.cells th, table.cells td { border-top: 0; }
 table.cells tbody td { border-top: 1px solid var(--line); }
 blockquote { margin: 0; padding-left: 0.75rem; border-left: 3px solid var(--line); }
 .fineprint { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.75rem; }
+#changes .fineprint { margin: 0 0 0.5rem; }
 .tiers { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-top: 0.3rem; }
 .chip.tier { color: var(--fg); }
 .chip.plan { font-style: italic; }

@@ -1,0 +1,23 @@
+# Opens an issue, assigned to the owner, when silentflate publishes something new.
+name: alerts
+on:
+  push:
+    branches: [main]
+    paths: ["data/silentflate/**", ".github/alerts.py", ".github/workflows/alerts.yml"]
+  schedule:
+    - cron: "41 5,17 * * *"     # makes up for a push whose run was dropped or failed
+  workflow_dispatch:
+permissions:
+  issues: write                 # nothing else; the repository is public, so it can be read
+concurrency:
+  group: alerts                 # one at a time; each run looks at the newest data
+jobs:
+  issue:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git clone --quiet --depth 1 --branch main "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" site
+          python3 -I site/.github/alerts.py site/data/silentflate

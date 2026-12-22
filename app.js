@@ -13,7 +13,9 @@ const LABELS = {
 };
 
 const $ = (id) => document.getElementById(id);
-const state = { deadlines: [], changes: [] };
+const CHANGES_SHOWN = 100;
+// failed: the file could not be loaded (as opposed to loaded and empty)
+const state = { deadlines: [], changes: [], pages: [], failed: { deadlines: false, changes: false }, showAll: false };
 
 function el(tag, props = {}, ...children) {
   const node = document.createElement(tag);
@@ -53,8 +55,30 @@ function longDate(day) {
   return d.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 }
 
+// Always with its zone: a time without one reads differently to every reader.
 function moment(iso) {
-  return iso ? new Date(iso).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : "";
+  return iso ? new Date(iso).toLocaleString(undefined, { year: "numeric", month: "short", day: "numeric",
+    hour: "numeric", minute: "2-digit", timeZoneName: "short" }) : "";
+}
+
+function lastChecked(page) { return page.last_read_at ? ", last checked " + moment(page.last_read_at) : ""; }
+
+// Said of an item whose page a person has paused, or "". A post of a blog ("<feed>.<post>") that is
+// not listed itself goes by its feed.
+function pausedText(item) {
+  const find = (id) => state.pages.find((p) => p.page_id === id);
+  const page = find(item.page_id) || find(item.page_id.split(".")[0]);
+  return page && page.status === "PAUSED" ? "Page not being read now" + lastChecked(page) : "";
+}
+
+// A scheduled change takes effect on a calendar day, read in the zone the value's date is stated in
+// (none means UTC), like the dates in the deadlines list. The clock time would only differ by reader.
+function effectiveText(c) {
+  if (c.cause !== "schedule") return moment(c.effective_at);
+  const tz = (c.after && c.after.tz) || (c.before && c.before.tz) || "UTC";
+  const day = (zone) => new Date(c.effective_at).toLocaleDateString(undefined,
+    { year: "numeric", month: "long", day: "numeric", timeZone: zone });
+  try { return day(tz); } catch { return day("UTC") + " (UTC)"; }   // a zone this browser does not know
 }
 
 function valueCell(item) {
@@ -189,12 +213,13 @@ function previewBox(members) {
     } else if (item.kind === "text" && (item.after || item.before)) {
       part.append(el("blockquote", { text: item.after || item.before }));
     } else {
-      part.append(el("p", { class: "empty", text: "No preview for this value. Open the page to see it in context." }));
+      part.append(el("p", { class: "empty", text: "No preview: the page may have changed since." +
+        (copyLink(item) ? " The public copy shows what it stated." : "") }));
     }
     box.append(part);
   }
   const fetched = members[0].evidence && members[0].evidence.fetched_at;
-  if (fetched) box.append(el("p", { class: "fineprint", text: "As stated on the page when it was fetched, " + moment(fetched) + "." }));
+  if (fetched) box.append(el("p", { class: "fineprint", text: "Stated on the page when it was fetched, " + moment(fetched) + "." }));
   return box;
 }
 
@@ -217,7 +242,8 @@ function matches(item, text) {
 function groupRows(rows) {
   const groups = new Map();
   for (const item of rows) {
-    const id = [item.vendor, subjectKey(item), item.kind, item.unit, item.currency, item.before, item.after].join("\u0000");
+    const id = [item.vendor, subjectKey(item), item.kind, item.unit, item.currency, item.before, item.after,
+      pausedText(item)].join("\u0000");
     if (!groups.has(id)) groups.set(id, []);
     groups.get(id).push(item);
   }
@@ -234,6 +260,10 @@ function renderDeadlines() {
     (!tier || tiersOf(i).service === tier) && (!plan || tiersOf(i).plan === plan) && matches(i, text));
   const root = $("deadlines");
   root.replaceChildren();
+  if (state.failed.deadlines) {
+    root.append(loadFailed("deadlines"));
+    return;
+  }
   if (!items.length) {
     root.append(el("p", { class: "empty", text: state.deadlines.length ? "Nothing matches." : "No deadlines yet." }));
     return;
@@ -267,6 +297,8 @@ function renderDeadlines() {
       const what = el("td", { class: "what" }, toggle, " ", sourceLink(first), ...spacedCopyLink(first));
       const chips = tierChips(members);
       if (chips) what.append(chips);
+      const paused = pausedText(first);
+      if (paused) what.append(el("div", { class: "fineprint", text: paused }));
       body.append(el("tr", {},
         el("td", {}, vendorName(first.vendor)), what, valueCell(first), directionCell(first)), preview);
     }
@@ -294,24 +326,54 @@ function segmentValue(change, side) {
   return value.timeline.map((s) => s.value).join(" / ");
 }
 
+function loadFailed(what) {
+  return el("p", { class: "empty", text: "The " + what + " could not be loaded. Reload the page to try again." });
+}
+
 function renderChanges() {
   const root = $("changes");
   root.replaceChildren();
+  if (state.failed.changes) {
+    root.append(loadFailed("recorded changes"));
+    return;
+  }
   const vendor = $("vendor").value;
-  const rows = state.changes
+  const all = state.changes
     .filter((c) => !vendor || c.vendor === vendor)
-    .sort((a, b) => (b.detected_at || "").localeCompare(a.detected_at || ""))
-    .slice(0, 100);
-  if (!rows.length) {
+    .sort((a, b) => (b.detected_at || "").localeCompare(a.detected_at || ""));
+  if (!all.length) {
     root.append(el("p", { class: "empty", text: "No changes recorded yet. Each run compares the pages with the last verified snapshot; changes appear here when a value moves." }));
     return;
   }
+  // Clean-ups of an expired line change no value: they are shown only on request, so that they do
+  // not push out price changes.
+  const main = all.filter((c) => c.label !== "SCHEDULE_TIDIED");
+  const older = Math.max(main.length - CHANGES_SHOWN, 0), tidied = all.length - main.length;
+  const rows = state.showAll ? all : main.slice(0, CHANGES_SHOWN);
+  if (older || tidied) {
+    const note = el("p", { class: "fineprint", role: "status", tabindex: "-1" });
+    const hidden = [older && older + " older " + (older === 1 ? "change" : "changes"),
+      tidied && tidied + " “Schedule tidied” " + (tidied === 1 ? "line" : "lines")].filter(Boolean);
+    note.append("Showing " + (state.showAll ? "all " + all.length
+      : rows.length + " of " + all.length + ". Hidden: " + hidden.join(" and ")) + ". ");
+    if (!state.showAll) {
+      const button = el("button", { type: "button", text: "Show all " + all.length });
+      button.addEventListener("click", () => {
+        state.showAll = true;
+        renderChanges();
+        $("changes").querySelector("[role=status]").focus();   // the button is gone; keep focus here
+      });
+      note.append(button);
+    }
+    root.append(note);
+  }
+  if (!rows.length) return;
   const body = el("tbody");
   for (const c of rows) {
     const value = c.after || c.before || {};
     const show = (v) => value.kind === "price" ? money(v, value.currency) : (v == null ? "none" : v);
     body.append(el("tr", {},
-      el("td", { class: "num", text: moment(c.effective_at) }),
+      el("td", { class: "num", text: effectiveText(c) }),
       el("td", {}, vendorName(c.vendor)),
       el("td", { class: "what" }, c.value_label || c.key, ...spacedCopyLink(c), tierChips([c])),
       el("td", {}, el("span", { class: "chip", text: LABELS[c.label] || c.label })),
@@ -324,16 +386,19 @@ function renderChanges() {
       body)));
 }
 
-// Pages silentflate can no longer read. Their deadlines stay listed as last read, so the
-// reader has to know that the vendor may have changed them since.
+// Pages silentflate can no longer read, or that a person has paused. Their deadlines stay listed
+// as last read, so the reader has to know that the vendor may have changed them since.
 function renderUnread(pages) {
   const box = $("unread");
   const unread = pages.filter((p) => p.status !== "OK");
   box.replaceChildren(...unread.map((p) => el("p", {},
-    el("strong", { text: "The " + vendorName(p.vendor) + " page could not be read" +
-      (p.last_read_at ? " since " + moment(p.last_read_at) : "") + ". " }),
+    el("strong", { text: "The " + vendorName(p.vendor) + " page " + (p.status === "PAUSED"
+      ? "is paused" + lastChecked(p)
+      : "could not be read" + (p.last_read_at ? " since " + moment(p.last_read_at) : "")) + ". " }),
+    p.status === "PAUSED" ? "silentflate is not reading it at the moment. " : null,
     "Its prices and dates below are as last read, and may have changed. ",
     el("a", { href: p.source_url, rel: "noopener noreferrer", target: "_blank", text: "Check the vendor page ↗" }))));
+  box.classList.toggle("fault", unread.some((p) => p.status !== "PAUSED"));
   box.hidden = !unread.length;
 }
 
@@ -345,27 +410,30 @@ async function load(name) {
   return response.json();
 }
 
+// One file failing (network, HTTP error, invalid JSON) must not empty the other's section.
 async function main() {
-  try {
-    const [deadlines, changes] = await Promise.all([load("deadlines.json"), load("changes.json")]);
-    state.deadlines = deadlines.items || [];
-    state.changes = changes.changes || [];
-    renderUnread(deadlines.pages || []);
-    const vendors = [...new Set(state.deadlines.map((i) => i.vendor))].sort();
-    for (const v of vendors) $("vendor").append(el("option", { value: v, text: vendorName(v) }));
-    const services = [...new Set(state.deadlines.map((i) => tiersOf(i).service).filter(Boolean))]
-      .sort((a, b) => tierRank(a) - tierRank(b));
-    for (const s of services) $("tier").append(el("option", { value: s, text: cap(s) }));
-    const plans = [...new Set(state.deadlines.map((i) => tiersOf(i).plan).filter(Boolean))].sort();
-    for (const p of plans) $("plan").append(el("option", { value: p, text: cap(p) }));
-    $("tier-label").hidden = !services.length;
-    $("plan-label").hidden = !plans.length;
-    const asOf = deadlines.as_of || changes.as_of;
-    $("meta").textContent = (asOf ? "Data as of " + moment(asOf) + ". " : "") +
-      state.deadlines.length + " deadlines, " + state.changes.length + " recorded changes.";
-  } catch (err) {
-    $("meta").textContent = "The data is not published yet (" + err.message + ").";
-  }
+  const [deadlines, changes] = await Promise.all(["deadlines.json", "changes.json"].map((name) =>
+    load(name).catch(() => null)));
+  state.failed.deadlines = !deadlines;
+  state.failed.changes = !changes;
+  state.deadlines = deadlines && deadlines.items || [];
+  state.changes = changes && changes.changes || [];
+  state.pages = deadlines && deadlines.pages || [];
+  renderUnread(state.pages);
+  const vendors = [...new Set(state.deadlines.map((i) => i.vendor))].sort();
+  for (const v of vendors) $("vendor").append(el("option", { value: v, text: vendorName(v) }));
+  const services = [...new Set(state.deadlines.map((i) => tiersOf(i).service).filter(Boolean))]
+    .sort((a, b) => tierRank(a) - tierRank(b));
+  for (const s of services) $("tier").append(el("option", { value: s, text: cap(s) }));
+  const plans = [...new Set(state.deadlines.map((i) => tiersOf(i).plan).filter(Boolean))].sort();
+  for (const p of plans) $("plan").append(el("option", { value: p, text: cap(p) }));
+  $("tier-label").hidden = !services.length;
+  $("plan-label").hidden = !plans.length;
+  const asOf = (deadlines && deadlines.as_of) || (changes && changes.as_of);
+  const counts = [deadlines && state.deadlines.length + " deadlines", changes && state.changes.length + " recorded changes"]
+    .filter(Boolean).join(", ");
+  $("meta").textContent = (asOf ? "Data as of " + moment(asOf) + ". " : "") + (counts ? counts + "." : "") +
+    (deadlines && changes ? "" : counts ? " Some of the data could not be loaded." : "The data could not be loaded.");
   for (const id of ["vendor", "status", "tier", "plan", "search"]) $(id).addEventListener("input", render);
   render();
 }
