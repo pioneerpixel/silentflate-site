@@ -35,6 +35,7 @@
       "key": "notices/for-gpt-6.3-astra-for-law-promotional-pricing-is-available-through-march-31-2027",
       "label": "VALUE_ADDED",
       "page_id": "openai-pricing",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
       "tiers": {},
       "value_label": "For GPT-6.3 Astra for Law, promotional pricing is available through March 31, 2027.",
       "vendor": "openai"
@@ -73,6 +74,7 @@
       "key": "specialized/standard/gpt-6.3-astra-law/cached-input-long",
       "label": "VALUE_ADDED",
       "page_id": "openai-pricing",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
       "tiers": {
         "service": "standard"
       },
@@ -113,6 +115,7 @@
       "key": "specialized/standard/gpt-6.3-astra-law/cached-input",
       "label": "VALUE_ADDED",
       "page_id": "openai-pricing",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
       "tiers": {
         "service": "standard"
       },
@@ -153,6 +156,7 @@
       "key": "specialized/standard/gpt-6.3-astra-law/12h-write-long",
       "label": "VALUE_ADDED",
       "page_id": "openai-pricing",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
       "tiers": {
         "service": "standard"
       },
@@ -193,6 +197,7 @@
       "key": "specialized/standard/gpt-6.3-astra-law/12h-write",
       "label": "VALUE_ADDED",
       "page_id": "openai-pricing",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
       "tiers": {
         "service": "standard"
       },
@@ -233,6 +238,7 @@
       "key": "specialized/standard/gpt-6.3-astra-law/30m-write",
       "label": "VALUE_ADDED",
       "page_id": "openai-pricing",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
       "tiers": {
         "service": "standard"
       },
@@ -273,6 +279,7 @@
       "key": "specialized/standard/gpt-6.3-astra-law/output",
       "label": "VALUE_ADDED",
       "page_id": "openai-pricing",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
       "tiers": {
         "service": "standard"
       },
@@ -313,6 +320,7 @@
       "key": "specialized/standard/gpt-6.3-astra-law/output-long",
       "label": "VALUE_ADDED",
       "page_id": "openai-pricing",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
       "tiers": {
         "service": "standard"
       },
@@ -353,6 +361,7 @@
       "key": "specialized/standard/gpt-6.3-astra-law/30m-write-long",
       "label": "VALUE_ADDED",
       "page_id": "openai-pricing",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
       "tiers": {
         "service": "standard"
       },
@@ -393,6 +402,7 @@
       "key": "specialized/standard/gpt-6.3-astra-law/input",
       "label": "VALUE_ADDED",
       "page_id": "openai-pricing",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
       "tiers": {
         "service": "standard"
       },
@@ -433,6 +443,7 @@
       "key": "specialized/standard/gpt-6.3-astra-law/input-long",
       "label": "VALUE_ADDED",
       "page_id": "openai-pricing",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
       "tiers": {
         "service": "standard"
       },
@@ -473,6 +484,7 @@
       "key": "specialized/standard/gpt-6.2-cyber/output",
       "label": "VALUE_ADDED",
       "page_id": "openai-pricing",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
       "tiers": {
         "service": "standard"
       },
@@ -513,6 +525,7 @@
       "key": "specialized/standard/gpt-6.2-cyber/cached-input-long",
       "label": "VALUE_ADDED",
       "page_id": "openai-pricing",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
       "tiers": {
         "service": "standard"
       },
@@ -553,6 +566,7 @@
       "key": "specialized/standard/gpt-6.2-cyber/cached-input",
       "label": "VALUE_ADDED",
       "page_id": "openai-pricing",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
       "tiers": {
         "service": "standard"
       },
@@ -593,6 +607,7 @@
       "key": "specialized/standard/gpt-6.2-cyber/output-long",
       "label": "VALUE_ADDED",
       "page_id": "openai-pricing",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
       "tiers": {
         "service": "standard"
       },
@@ -633,6 +648,7 @@
       "key": "specialized/standard/gpt-6.2-cyber/30m-write-long",
       "label": "VALUE_ADDED",
       "page_id": "openai-pricing",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
       "tiers": {
         "service": "standard"
       },
@@ -673,6 +689,7 @@
       "key": "specialized/standard/gpt-6.2-cyber/12h-write",
       "label": "VALUE_ADDED",
       "page_id": "openai-pricing",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
       "tiers": {
         "service": "standard"
       },
@@ -713,6 +730,7 @@
       "key": "specialized/standard/gpt-6.2-cyber/input-long",
       "label": "VALUE_ADDED",
       "page_id": "openai-pricing",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
       "tiers": {
         "service": "standard"
       },
@@ -753,6 +771,7 @@
       "key": "specialized/standard/gpt-6.2-cyber/12h-write-long",
       "label": "VALUE_ADDED",
       "page_id": "openai-pricing",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
       "tiers": {
         "service": "standard"
       },
@@ -793,6 +812,7 @@
       "key": "specialized/standard/gpt-6.2-cyber/input",
       "label": "VALUE_ADDED",
       "page_id": "openai-pricing",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
       "tiers": {
         "service": "standard"
       },
@@ -833,6 +853,7 @@
       "key": "specialized/standard/gpt-6.2-cyber/30m-write",
       "label": "VALUE_ADDED",
       "page_id": "openai-pricing",
+      "source_url": "https://developers.openai.com/api/docs/pricing",
       "tiers": {
         "service": "standard"
       },
@@ -840,5 +861,8 @@
       "vendor": "openai"
     }
   ],
+  "credits": {
+    "google-pricing": "https://silentflate.pages.dev/#credits"
+  },
   "schema": "silentflate.changes/1"
 }

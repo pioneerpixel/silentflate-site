@@ -1,5 +1,8 @@
 {
   "as_of": "2026-12-21T21:22:06Z",
+  "credits": {
+    "google-pricing": "https://silentflate.pages.dev/#credits"
+  },
   "items": [
     {
       "after": "Fine-tuning is closed to new users. Starting December 15, 2026, you can't submit new self-serve fine-tuning jobs.",
@@ -3682,10 +3685,10 @@
   ],
   "pages": [
     {
-      "last_read_at": null,
+      "last_read_at": "2026-12-22T04:18:05Z",
       "page_id": "openai-pricing",
       "source_url": "https://developers.openai.com/api/docs/pricing",
-      "status": "OK",
+      "status": "PAUSED",
       "vendor": "openai"
     },
     {
