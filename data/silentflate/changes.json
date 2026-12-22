@@ -29,7 +29,7 @@
       "effective_at": "2026-12-21T19:18:05Z",
       "evidence": {
         "after_raw_sha256": "050e2217dcf5c96e5f5245483f2e0d9979bb90d8fc1f05109ed9482b9fd6cf29",
-        "archive_url": null,
+        "archive_url": "https://web.archive.org/web/20261222004314/https://developers.openai.com/api/docs/pricing",
         "before_raw_sha256": "d6e8903734a17acd6d1e13d7b62d2c45a740422b0895f32e34b4b76fbdf9be22"
       },
       "key": "notices/for-gpt-6.3-astra-for-law-promotional-pricing-is-available-through-march-31-2027",
@@ -67,7 +67,7 @@
       "effective_at": "2026-12-21T19:18:05Z",
       "evidence": {
         "after_raw_sha256": "050e2217dcf5c96e5f5245483f2e0d9979bb90d8fc1f05109ed9482b9fd6cf29",
-        "archive_url": null,
+        "archive_url": "https://web.archive.org/web/20261222004314/https://developers.openai.com/api/docs/pricing",
         "before_raw_sha256": "d6e8903734a17acd6d1e13d7b62d2c45a740422b0895f32e34b4b76fbdf9be22"
       },
       "key": "specialized/standard/gpt-6.3-astra-law/cached-input-long",
@@ -107,7 +107,7 @@
       "effective_at": "2026-12-21T19:18:05Z",
       "evidence": {
         "after_raw_sha256": "050e2217dcf5c96e5f5245483f2e0d9979bb90d8fc1f05109ed9482b9fd6cf29",
-        "archive_url": null,
+        "archive_url": "https://web.archive.org/web/20261222004314/https://developers.openai.com/api/docs/pricing",
         "before_raw_sha256": "d6e8903734a17acd6d1e13d7b62d2c45a740422b0895f32e34b4b76fbdf9be22"
       },
       "key": "specialized/standard/gpt-6.3-astra-law/cached-input",
@@ -147,7 +147,7 @@
       "effective_at": "2026-12-21T19:18:05Z",
       "evidence": {
         "after_raw_sha256": "050e2217dcf5c96e5f5245483f2e0d9979bb90d8fc1f05109ed9482b9fd6cf29",
-        "archive_url": null,
+        "archive_url": "https://web.archive.org/web/20261222004314/https://developers.openai.com/api/docs/pricing",
         "before_raw_sha256": "d6e8903734a17acd6d1e13d7b62d2c45a740422b0895f32e34b4b76fbdf9be22"
       },
       "key": "specialized/standard/gpt-6.3-astra-law/12h-write-long",
@@ -187,7 +187,7 @@
       "effective_at": "2026-12-21T19:18:05Z",
       "evidence": {
         "after_raw_sha256": "050e2217dcf5c96e5f5245483f2e0d9979bb90d8fc1f05109ed9482b9fd6cf29",
-        "archive_url": null,
+        "archive_url": "https://web.archive.org/web/20261222004314/https://developers.openai.com/api/docs/pricing",
         "before_raw_sha256": "d6e8903734a17acd6d1e13d7b62d2c45a740422b0895f32e34b4b76fbdf9be22"
       },
       "key": "specialized/standard/gpt-6.3-astra-law/12h-write",
@@ -227,7 +227,7 @@
       "effective_at": "2026-12-21T19:18:05Z",
       "evidence": {
         "after_raw_sha256": "050e2217dcf5c96e5f5245483f2e0d9979bb90d8fc1f05109ed9482b9fd6cf29",
-        "archive_url": null,
+        "archive_url": "https://web.archive.org/web/20261222004314/https://developers.openai.com/api/docs/pricing",
         "before_raw_sha256": "d6e8903734a17acd6d1e13d7b62d2c45a740422b0895f32e34b4b76fbdf9be22"
       },
       "key": "specialized/standard/gpt-6.3-astra-law/30m-write",
@@ -267,7 +267,7 @@
       "effective_at": "2026-12-21T19:18:05Z",
       "evidence": {
         "after_raw_sha256": "050e2217dcf5c96e5f5245483f2e0d9979bb90d8fc1f05109ed9482b9fd6cf29",
-        "archive_url": null,
+        "archive_url": "https://web.archive.org/web/20261222004314/https://developers.openai.com/api/docs/pricing",
         "before_raw_sha256": "d6e8903734a17acd6d1e13d7b62d2c45a740422b0895f32e34b4b76fbdf9be22"
       },
       "key": "specialized/standard/gpt-6.3-astra-law/output",
@@ -307,7 +307,7 @@
       "effective_at": "2026-12-21T19:18:05Z",
       "evidence": {
         "after_raw_sha256": "050e2217dcf5c96e5f5245483f2e0d9979bb90d8fc1f05109ed9482b9fd6cf29",
-        "archive_url": null,
+        "archive_url": "https://web.archive.org/web/20261222004314/https://developers.openai.com/api/docs/pricing",
         "before_raw_sha256": "d6e8903734a17acd6d1e13d7b62d2c45a740422b0895f32e34b4b76fbdf9be22"
       },
       "key": "specialized/standard/gpt-6.3-astra-law/output-long",
@@ -347,7 +347,7 @@
       "effective_at": "2026-12-21T19:18:05Z",
       "evidence": {
         "after_raw_sha256": "050e2217dcf5c96e5f5245483f2e0d9979bb90d8fc1f05109ed9482b9fd6cf29",
-        "archive_url": null,
+        "archive_url": "https://web.archive.org/web/20261222004314/https://developers.openai.com/api/docs/pricing",
         "before_raw_sha256": "d6e8903734a17acd6d1e13d7b62d2c45a740422b0895f32e34b4b76fbdf9be22"
       },
       "key": "specialized/standard/gpt-6.3-astra-law/30m-write-long",
@@ -387,7 +387,7 @@
       "effective_at": "2026-12-21T19:18:05Z",
       "evidence": {
         "after_raw_sha256": "050e2217dcf5c96e5f5245483f2e0d9979bb90d8fc1f05109ed9482b9fd6cf29",
-        "archive_url": null,
+        "archive_url": "https://web.archive.org/web/20261222004314/https://developers.openai.com/api/docs/pricing",
         "before_raw_sha256": "d6e8903734a17acd6d1e13d7b62d2c45a740422b0895f32e34b4b76fbdf9be22"
       },
       "key": "specialized/standard/gpt-6.3-astra-law/input",
@@ -427,7 +427,7 @@
       "effective_at": "2026-12-21T19:18:05Z",
       "evidence": {
         "after_raw_sha256": "050e2217dcf5c96e5f5245483f2e0d9979bb90d8fc1f05109ed9482b9fd6cf29",
-        "archive_url": null,
+        "archive_url": "https://web.archive.org/web/20261222004314/https://developers.openai.com/api/docs/pricing",
         "before_raw_sha256": "d6e8903734a17acd6d1e13d7b62d2c45a740422b0895f32e34b4b76fbdf9be22"
       },
       "key": "specialized/standard/gpt-6.3-astra-law/input-long",
@@ -467,7 +467,7 @@
       "effective_at": "2026-12-21T21:20:05Z",
       "evidence": {
         "after_raw_sha256": "9faaf338d97a946549de93e1401f97989b46d85248378f1cded66038e9d978f5",
-        "archive_url": null,
+        "archive_url": "https://web.archive.org/web/20261222004314/https://developers.openai.com/api/docs/pricing",
         "before_raw_sha256": "050e2217dcf5c96e5f5245483f2e0d9979bb90d8fc1f05109ed9482b9fd6cf29"
       },
       "key": "specialized/standard/gpt-6.2-cyber/output",
@@ -507,7 +507,7 @@
       "effective_at": "2026-12-21T21:20:05Z",
       "evidence": {
         "after_raw_sha256": "9faaf338d97a946549de93e1401f97989b46d85248378f1cded66038e9d978f5",
-        "archive_url": null,
+        "archive_url": "https://web.archive.org/web/20261222004314/https://developers.openai.com/api/docs/pricing",
         "before_raw_sha256": "050e2217dcf5c96e5f5245483f2e0d9979bb90d8fc1f05109ed9482b9fd6cf29"
       },
       "key": "specialized/standard/gpt-6.2-cyber/cached-input-long",
@@ -547,7 +547,7 @@
       "effective_at": "2026-12-21T21:20:05Z",
       "evidence": {
         "after_raw_sha256": "9faaf338d97a946549de93e1401f97989b46d85248378f1cded66038e9d978f5",
-        "archive_url": null,
+        "archive_url": "https://web.archive.org/web/20261222004314/https://developers.openai.com/api/docs/pricing",
         "before_raw_sha256": "050e2217dcf5c96e5f5245483f2e0d9979bb90d8fc1f05109ed9482b9fd6cf29"
       },
       "key": "specialized/standard/gpt-6.2-cyber/cached-input",
@@ -587,7 +587,7 @@
       "effective_at": "2026-12-21T21:20:05Z",
       "evidence": {
         "after_raw_sha256": "9faaf338d97a946549de93e1401f97989b46d85248378f1cded66038e9d978f5",
-        "archive_url": null,
+        "archive_url": "https://web.archive.org/web/20261222004314/https://developers.openai.com/api/docs/pricing",
         "before_raw_sha256": "050e2217dcf5c96e5f5245483f2e0d9979bb90d8fc1f05109ed9482b9fd6cf29"
       },
       "key": "specialized/standard/gpt-6.2-cyber/output-long",
@@ -627,7 +627,7 @@
       "effective_at": "2026-12-21T21:20:05Z",
       "evidence": {
         "after_raw_sha256": "9faaf338d97a946549de93e1401f97989b46d85248378f1cded66038e9d978f5",
-        "archive_url": null,
+        "archive_url": "https://web.archive.org/web/20261222004314/https://developers.openai.com/api/docs/pricing",
         "before_raw_sha256": "050e2217dcf5c96e5f5245483f2e0d9979bb90d8fc1f05109ed9482b9fd6cf29"
       },
       "key": "specialized/standard/gpt-6.2-cyber/30m-write-long",
@@ -667,7 +667,7 @@
       "effective_at": "2026-12-21T21:20:05Z",
       "evidence": {
         "after_raw_sha256": "9faaf338d97a946549de93e1401f97989b46d85248378f1cded66038e9d978f5",
-        "archive_url": null,
+        "archive_url": "https://web.archive.org/web/20261222004314/https://developers.openai.com/api/docs/pricing",
         "before_raw_sha256": "050e2217dcf5c96e5f5245483f2e0d9979bb90d8fc1f05109ed9482b9fd6cf29"
       },
       "key": "specialized/standard/gpt-6.2-cyber/12h-write",
@@ -707,7 +707,7 @@
       "effective_at": "2026-12-21T21:20:05Z",
       "evidence": {
         "after_raw_sha256": "9faaf338d97a946549de93e1401f97989b46d85248378f1cded66038e9d978f5",
-        "archive_url": null,
+        "archive_url": "https://web.archive.org/web/20261222004314/https://developers.openai.com/api/docs/pricing",
         "before_raw_sha256": "050e2217dcf5c96e5f5245483f2e0d9979bb90d8fc1f05109ed9482b9fd6cf29"
       },
       "key": "specialized/standard/gpt-6.2-cyber/input-long",
@@ -747,7 +747,7 @@
       "effective_at": "2026-12-21T21:20:05Z",
       "evidence": {
         "after_raw_sha256": "9faaf338d97a946549de93e1401f97989b46d85248378f1cded66038e9d978f5",
-        "archive_url": null,
+        "archive_url": "https://web.archive.org/web/20261222004314/https://developers.openai.com/api/docs/pricing",
         "before_raw_sha256": "050e2217dcf5c96e5f5245483f2e0d9979bb90d8fc1f05109ed9482b9fd6cf29"
       },
       "key": "specialized/standard/gpt-6.2-cyber/12h-write-long",
@@ -787,7 +787,7 @@
       "effective_at": "2026-12-21T21:20:05Z",
       "evidence": {
         "after_raw_sha256": "9faaf338d97a946549de93e1401f97989b46d85248378f1cded66038e9d978f5",
-        "archive_url": null,
+        "archive_url": "https://web.archive.org/web/20261222004314/https://developers.openai.com/api/docs/pricing",
         "before_raw_sha256": "050e2217dcf5c96e5f5245483f2e0d9979bb90d8fc1f05109ed9482b9fd6cf29"
       },
       "key": "specialized/standard/gpt-6.2-cyber/input",
@@ -827,7 +827,7 @@
       "effective_at": "2026-12-21T21:20:05Z",
       "evidence": {
         "after_raw_sha256": "9faaf338d97a946549de93e1401f97989b46d85248378f1cded66038e9d978f5",
-        "archive_url": null,
+        "archive_url": "https://web.archive.org/web/20261222004314/https://developers.openai.com/api/docs/pricing",
         "before_raw_sha256": "050e2217dcf5c96e5f5245483f2e0d9979bb90d8fc1f05109ed9482b9fd6cf29"
       },
       "key": "specialized/standard/gpt-6.2-cyber/30m-write",
