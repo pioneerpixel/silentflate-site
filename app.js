@@ -65,8 +65,10 @@ function valueCell(item) {
     if (unit) cell.append(el("div", { class: "unit", text: unit }));
     return cell;
   }
+  // A notice that ends (or begins) has one side only. It is shown as plain text, since
+  // until its date it still holds; the Change column says which of the two it is.
   const box = el("td", { class: "text-change" });
-  if (item.before) box.append(el("div", { class: "was", text: item.before }));
+  if (item.before) box.append(el("div", { class: item.after ? "was" : "", text: item.before }));
   if (item.after) box.append(el("div", { text: item.after }));
   if (!item.before && !item.after) box.textContent = "none";
   return box;
@@ -75,7 +77,14 @@ function valueCell(item) {
 function directionCell(item) {
   if (item.direction === "increase") return el("td", { class: "num up" }, "▲ ", percent(item.before, item.after));
   if (item.direction === "decrease") return el("td", { class: "num down" }, "▼ ", percent(item.before, item.after));
-  return el("td", { class: "num", text: item.kind === "text" ? "notice" : "" });
+  return el("td", { class: "num", text: item.kind === "text" ? noticeChange(item) : "" });
+}
+
+function noticeChange(item) {
+  const upcoming = statusOf(item) === "upcoming";
+  if (item.before && !item.after) return upcoming ? "notice ends" : "notice ended";
+  if (item.after && !item.before) return upcoming ? "notice begins" : "notice began";
+  return upcoming ? "changes" : "changed";
 }
 
 // The file's status is as old as the last publish, so the date decides: a value is in effect
@@ -142,6 +151,20 @@ function sourceLink(item, text) {
     title: "Open this section on the vendor page", text: text || "source ↗" });
 }
 
+// A copy on the Internet Archive that states the value, once there is one.
+function copyLink(item) {
+  const url = item.evidence && item.evidence.archive_url;
+  if (!url || !url.startsWith("https://web.archive.org/web/")) return null;
+  return el("a", { class: "src", href: url, rel: "noopener noreferrer", target: "_blank",
+    title: "Open the Internet Archive's copy of the page that states this value", text: "public copy ↗" });
+}
+
+// The link with a space before it, or nothing.
+function spacedCopyLink(item) {
+  const link = copyLink(item);
+  return link ? [" ", link] : [];
+}
+
 function previewBox(members) {
   const box = el("div", { class: "preview-box" });
   for (const item of members) {
@@ -149,7 +172,7 @@ function previewBox(members) {
     const part = el("div", { class: "preview-part" });
     part.append(el("div", { class: "preview-head" },
       el("span", { text: locator(item) || src.heading || vendorName(item.vendor) + " pricing page" }),
-      sourceLink(item, "open on the vendor page ↗")));
+      el("span", {}, sourceLink(item, "open on the vendor page ↗"), ...spacedCopyLink(item))));
     if (src.cells && src.cells.length) {
       const head = el("tr"), row = el("tr");
       for (const [header, lines] of src.cells) {
@@ -241,7 +264,7 @@ function renderDeadlines() {
         preview.hidden = !open;
         toggle.setAttribute("aria-expanded", String(open));
       });
-      const what = el("td", { class: "what" }, toggle, " ", sourceLink(first));
+      const what = el("td", { class: "what" }, toggle, " ", sourceLink(first), ...spacedCopyLink(first));
       const chips = tierChips(members);
       if (chips) what.append(chips);
       body.append(el("tr", {},
@@ -290,7 +313,7 @@ function renderChanges() {
     body.append(el("tr", {},
       el("td", { class: "num", text: moment(c.effective_at) }),
       el("td", {}, vendorName(c.vendor)),
-      el("td", { class: "what" }, c.value_label || c.key, tierChips([c])),
+      el("td", { class: "what" }, c.value_label || c.key, ...spacedCopyLink(c), tierChips([c])),
       el("td", {}, el("span", { class: "chip", text: LABELS[c.label] || c.label })),
       el("td", { class: "text-change" }, show(segmentValue(c, "before")), " → ", show(segmentValue(c, "after")))));
   }
@@ -299,6 +322,19 @@ function renderChanges() {
       el("thead", {}, el("tr", {}, el("th", { text: "Effective" }), el("th", { text: "Vendor" }),
         el("th", { text: "What" }), el("th", { text: "Kind" }), el("th", { text: "Before → after" }))),
       body)));
+}
+
+// Pages silentflate can no longer read. Their deadlines stay listed as last read, so the
+// reader has to know that the vendor may have changed them since.
+function renderUnread(pages) {
+  const box = $("unread");
+  const unread = pages.filter((p) => p.status !== "OK");
+  box.replaceChildren(...unread.map((p) => el("p", {},
+    el("strong", { text: "The " + vendorName(p.vendor) + " page could not be read" +
+      (p.last_read_at ? " since " + moment(p.last_read_at) : "") + ". " }),
+    "Its prices and dates below are as last read, and may have changed. ",
+    el("a", { href: p.source_url, rel: "noopener noreferrer", target: "_blank", text: "Check the vendor page ↗" }))));
+  box.hidden = !unread.length;
 }
 
 function render() { renderDeadlines(); renderChanges(); }
@@ -314,6 +350,7 @@ async function main() {
     const [deadlines, changes] = await Promise.all([load("deadlines.json"), load("changes.json")]);
     state.deadlines = deadlines.items || [];
     state.changes = changes.changes || [];
+    renderUnread(deadlines.pages || []);
     const vendors = [...new Set(state.deadlines.map((i) => i.vendor))].sort();
     for (const v of vendors) $("vendor").append(el("option", { value: v, text: vendorName(v) }));
     const services = [...new Set(state.deadlines.map((i) => tiersOf(i).service).filter(Boolean))]
