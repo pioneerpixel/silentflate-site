@@ -8,7 +8,7 @@
       "vendor": "openai"
     },
     {
-      "last_read_at": "2026-12-25T13:19:11Z",
+      "last_read_at": "2026-12-25T19:17:40Z",
       "page_id": "google-pricing",
       "source_url": "https://aistudio.google.com/docs/pricing",
       "status": "OK",
@@ -16,5 +16,5 @@
     }
   ],
   "schema": "silentflate.status/1",
-  "written_at": "2026-12-25T13:45:11Z"
+  "written_at": "2026-12-25T20:00:01Z"
 }
