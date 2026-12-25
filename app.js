@@ -1,6 +1,6 @@
 "use strict";
 
-// Renders the two files silentflate exports. All page text is set with textContent:
+// Renders the three files silentflate exports. All page text is set with textContent:
 // the values come from vendor pages and are never treated as markup.
 
 const DATA = "data/silentflate/";
@@ -14,8 +14,10 @@ const LABELS = {
 
 const $ = (id) => document.getElementById(id);
 const CHANGES_SHOWN = 100;
+const STALE_HOURS = 36;   // status.json comes every 6 hours, so a few missed ones are no news
 // failed: the file could not be loaded (as opposed to loaded and empty)
-const state = { deadlines: [], changes: [], pages: [], failed: { deadlines: false, changes: false }, showAll: false };
+// readAt: {page id: when silentflate last read it}
+const state = { deadlines: [], changes: [], pages: [], readAt: {}, failed: { deadlines: false, changes: false }, showAll: false };
 
 function el(tag, props = {}, ...children) {
   const node = document.createElement(tag);
@@ -386,16 +388,37 @@ function renderChanges() {
       body)));
 }
 
+// A page that counts as read, but for which no newer time has come: silentflate has stopped, cannot
+// publish, or gets a different page each time.
+function isStale(page) {
+  const at = state.readAt[page.page_id];
+  return page.status === "OK" && !!at && Date.now() - new Date(at) > STALE_HOURS * 3600e3;
+}
+
+// "Google page last checked ...": of a vendor with several pages, the one read longest ago. Paused and
+// unread pages have their own line in the box below.
+function checkedText() {
+  const oldest = new Map();
+  for (const p of state.pages) {
+    const at = state.readAt[p.page_id], name = vendorName(p.vendor);
+    if (p.status === "OK" && at && !(oldest.get(name) <= at)) oldest.set(name, at);
+  }
+  return oldest.size ? [...oldest].map(([name, at]) => name + " page last checked " + moment(at)).join(", ")
+    + " (reported about every 6 hours). " : "";
+}
+
 // Pages silentflate can no longer read, or that a person has paused. Their deadlines stay listed
 // as last read, so the reader has to know that the vendor may have changed them since.
 function renderUnread(pages) {
   const box = $("unread");
-  const unread = pages.filter((p) => p.status !== "OK");
+  const unread = pages.filter((p) => p.status !== "OK" || isStale(p));
   box.replaceChildren(...unread.map((p) => el("p", {},
     el("strong", { text: "The " + vendorName(p.vendor) + " page " + (p.status === "PAUSED"
       ? "is paused" + lastChecked(p)
+      : isStale(p) ? "was last checked " + moment(state.readAt[p.page_id]) + ", more than " + STALE_HOURS + " hours ago"
       : "could not be read" + (p.last_read_at ? " since " + moment(p.last_read_at) : "")) + ". " }),
-    p.status === "PAUSED" ? "silentflate is not reading it at the moment. " : null,
+    p.status === "PAUSED" ? "silentflate is not reading it at the moment. "
+      : isStale(p) ? "silentflate may have stopped, or can no longer read it. " : null,
     "Its prices and dates below are as last read, and may have changed. ",
     el("a", { href: p.source_url, rel: "noopener noreferrer", target: "_blank", text: "Check the vendor page ↗" }))));
   box.classList.toggle("fault", unread.some((p) => p.status !== "PAUSED"));
@@ -410,15 +433,16 @@ async function load(name) {
   return response.json();
 }
 
-// One file failing (network, HTTP error, invalid JSON) must not empty the other's section.
+// One file failing (network, HTTP error, invalid JSON) must not empty the section of another.
 async function main() {
-  const [deadlines, changes] = await Promise.all(["deadlines.json", "changes.json"].map((name) =>
-    load(name).catch(() => null)));
+  const [deadlines, changes, status] = await Promise.all(
+    ["deadlines.json", "changes.json", "status.json"].map((name) => load(name).catch(() => null)));
   state.failed.deadlines = !deadlines;
   state.failed.changes = !changes;
   state.deadlines = deadlines && deadlines.items || [];
   state.changes = changes && changes.changes || [];
   state.pages = deadlines && deadlines.pages || [];
+  state.readAt = Object.fromEntries((status && status.pages || []).map((p) => [p.page_id, p.last_read_at]));
   renderUnread(state.pages);
   const vendors = [...new Set(state.deadlines.map((i) => i.vendor))].sort();
   for (const v of vendors) $("vendor").append(el("option", { value: v, text: vendorName(v) }));
@@ -429,11 +453,11 @@ async function main() {
   for (const p of plans) $("plan").append(el("option", { value: p, text: cap(p) }));
   $("tier-label").hidden = !services.length;
   $("plan-label").hidden = !plans.length;
-  const asOf = (deadlines && deadlines.as_of) || (changes && changes.as_of);
+  const lastChange = state.changes.map((c) => c.detected_at).sort().pop();
   const counts = [deadlines && state.deadlines.length + " deadlines", changes && state.changes.length + " recorded changes"]
     .filter(Boolean).join(", ");
-  $("meta").textContent = (asOf ? "Data as of " + moment(asOf) + ". " : "") + (counts ? counts + "." : "") +
-    (deadlines && changes ? "" : counts ? " Some of the data could not be loaded." : "The data could not be loaded.");
+  $("meta").textContent = checkedText() + (lastChange ? "Last change recorded " + moment(lastChange) + ". " : "") +
+    (counts ? counts + "." : "") + (deadlines && changes && status ? "" : counts ? " Some of the data could not be loaded." : "The data could not be loaded.");
   for (const id of ["vendor", "status", "tier", "plan", "search"]) $(id).addEventListener("input", render);
   render();
 }
